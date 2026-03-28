@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediBook – Find. Book. Heal.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 21C16.97 21 21 16.97 21 12S16.97 3 12 3 3 7.03 3 12s4.03 9 9 9z"/><path d="M12 8v8M8 12h8"/></svg>
+    </div>
+    <span class="nav-brand">MediBook</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#specialists">Specialists</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost" onclick="openModal(null)">Log in</button>
+    <button class="btn-primary" onclick="openModal(null)">Book Appointment</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-blob blob1"></div>
+    <div class="hero-blob blob2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><div class="hero-badge-dot"></div> 50,000+ appointments booked</div>
+    <h1>Find. Book.<br><em>Heal.</em></h1>
+    <p class="hero-sub">Connect with India's top doctors in minutes. Book appointments, get consultations, and manage your health — all in one place.</p>
+    <div class="hero-cta">
+      <button class="btn-lg primary" onclick="document.getElementById('search-section').scrollIntoView({behavior:'smooth'})">Find a Doctor →</button>
+      <button class="btn-lg outline" onclick="openModal(null)">View My Appointments</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">1,200+</div><div class="stat-lbl">Verified Doctors</div></div>
+      <div><div class="stat-num">40+</div><div class="stat-lbl">Specialties</div></div>
+      <div><div class="stat-num">50k+</div><div class="stat-lbl">Happy Patients</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div style="position:relative">
+      <div class="hero-card">
+        <div class="hc-header">
+          <div class="hc-avatar">DR</div>
+          <div>
+            <div class="hc-name">Dr. Riya Sharma</div>
+            <div class="hc-spec">Cardiologist · 12 yrs</div>
+          </div>
+          <div class="hc-rating">★ 4.9</div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em">Available slots – Today</div>
+        <div class="hc-slots" id="hero-slots">
+          <div class="slot" onclick="selectSlot(this)">9:00 AM</div>
+          <div class="slot active" onclick="selectSlot(this)">10:30 AM</div>
+          <div class="slot" onclick="selectSlot(this)">12:00 PM</div>
+          <div class="slot" onclick="selectSlot(this)">2:30 PM</div>
+          <div class="slot" onclick="selectSlot(this)">4:00 PM</div>
+          <div class="slot" onclick="selectSlot(this)">5:30 PM</div>
+        </div>
+        <button class="hc-book" onclick="openModal('Dr. Riya Sharma')">Book Appointment</button>
+      </div>
+      <div class="floating-card fc1">
+        <div class="fc-icon">✅</div>
+        <div><div class="fc-text">Appointment Confirmed!</div><div class="fc-sub">Today at 10:30 AM</div></div>
+      </div>
+      <div class="floating-card fc2">
+        <div class="fc2-label">Patient satisfaction</div>
+        <div class="fc2-bar-wrap"><div class="fc2-bar" style="width:94%"></div></div>
+        <div style="font-size:11px;font-weight:700;color:var(--navy)">94% — Excellent</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div id="search-section" class="search-section">
+  <div class="search-box">
+    <div class="sb-field">
+      <label>Specialty</label>
+      <select>
+        <option>All Specialties</option>
+        <option>Cardiologist</option>
+        <option>Dermatologist</option>
+        <option>Neurologist</option>
+        <option>Pediatrician</option>
+        <option>Orthopedic</option>
+        <option>Gynecologist</option>
+        <option>Psychiatrist</option>
+        <option>General Physician</option>
+      </select>
+    </div>
+    <div class="sb-field">
+      <label>City</label>
+      <select>
+        <option>Hyderabad</option>
+        <option>Bangalore</option>
+        <option>Mumbai</option>
+        <option>Delhi</option>
+        <option>Chennai</option>
+        <option>Pune</option>
+      </select>
+    </div>
+    <div class="sb-field">
+      <label>Date</label>
+      <input type="date">
+    </div>
+    <div class="sb-field">
+      <label>Consultation</label>
+      <select>
+        <option>In-Clinic</option>
+        <option>Video Call</option>
+        <option>Home Visit</option>
+      </select>
+    </div>
+    <button class="sb-btn">Search Doctors →</button>
+  </div>
+</div>
+
+<!-- SPECIALTIES -->
+<section class="specialties-bg" id="specialists">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">Browse by specialty</div>
+      <div class="section-title">Find your specialist</div>
+    </div>
+    <a href="#" class="view-all">View all →</a>
+  </div>
+  <div class="specialties-grid">
+    <div class="spec-card"><div class="spec-icon">🫀</div><div class="spec-name">Cardiology</div><div class="spec-count">128 doctors</div></div>
+    <div class="spec-card"><div class="spec-icon">🧠</div><div class="spec-name">Neurology</div><div class="spec-count">94 doctors</div></div>
+    <div class="spec-card"><div class="spec-icon">🦷</div><div class="spec-name">Dentistry</div><div class="spec-count">210 doctors</div></div>
+    <div class="spec-card"><div class="spec-icon">👁️</div><div class="spec-name">Ophthalmology</div><div class="spec-count">76 doctors</div></div>
+    <div class="spec-card"><div class="spec-icon">🦴</div><div class="spec-name">Orthopedics</div><div class="spec-count">88 doctors</div></div>
+    <div class="spec-card"><div class="spec-icon">🧬</div><div class="spec-name">Oncology</div><div class="spec-count">52 doctors</div></div>
+    <div class="spec-card"><div class="spec-icon">🤰</div><div class="spec-name">Gynecology</div><div class="spec-count">143 doctors</div></div>
+    <div class="spec-card"><div class="spec-icon">👶</div><div class="spec-name">Pediatrics</div><div class="spec-count">167 doctors</div></div>
+    <div class="spec-card"><div class="spec-icon">🩺</div><div class="spec-name">General</div><div class="spec-count">320 doctors</div></div>
+    <div class="spec-card"><div class="spec-icon">🧘</div><div class="spec-name">Psychiatry</div><div class="spec-count">61 doctors</div></div>
+    <div class="spec-card"><div class="spec-icon">🫁</div><div class="spec-name">Pulmonology</div><div class="spec-count">45 doctors</div></div>
+    <div class="spec-card"><div class="spec-icon">💊</div><div class="spec-name">Endocrinology</div><div class="spec-count">39 doctors</div></div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">Top rated</div>
+      <div class="section-title">Meet our doctors</div>
+    </div>
+    <a href="#" class="view-all">View all →</a>
+  </div>
+  <div class="doctors-grid">
+
+    <div class="doc-card">
+      <div class="doc-card-top">
+        <div class="doc-avatar">RS</div>
+        <div class="doc-badge">✔ Verified</div>
+        <div class="doc-name">Dr. Riya Sharma</div>
+        <div class="doc-spec">Cardiologist</div>
+      </div>
+      <div class="doc-card-body">
+        <div class="doc-meta">
+          <div class="doc-meta-item"><strong>12 yrs</strong>Experience</div>
+          <div class="doc-meta-item"><strong>★ 4.9</strong>Rating</div>
+          <div class="doc-meta-item"><strong>2.1k</strong>Patients</div>
+        </div>
+        <div class="doc-tags"><span class="doc-tag">Heart Disease</span><span class="doc-tag">ECG</span><span class="doc-tag">Hypertension</span></div>
+        <div class="doc-footer">
+          <div class="doc-fee">From <strong>₹800</strong></div>
+          <button class="book-btn" onclick="openModal('Dr. Riya Sharma')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-card-top" style="background:linear-gradient(135deg,#EAF0FB,var(--cream))">
+        <div class="doc-avatar" style="background:linear-gradient(135deg,#2563EB,#4A90D9)">AK</div>
+        <div class="doc-badge">✔ Verified</div>
+        <div class="doc-name">Dr. Anil Kumar</div>
+        <div class="doc-spec">Neurologist</div>
+      </div>
+      <div class="doc-card-body">
+        <div class="doc-meta">
+          <div class="doc-meta-item"><strong>18 yrs</strong>Experience</div>
+          <div class="doc-meta-item"><strong>★ 4.8</strong>Rating</div>
+          <div class="doc-meta-item"><strong>3.4k</strong>Patients</div>
+        </div>
+        <div class="doc-tags"><span class="doc-tag">Epilepsy</span><span class="doc-tag">Migraine</span><span class="doc-tag">Stroke</span></div>
+        <div class="doc-footer">
+          <div class="doc-fee">From <strong>₹1,200</strong></div>
+          <button class="book-btn" onclick="openModal('Dr. Anil Kumar')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-card-top" style="background:linear-gradient(135deg,#FBF0EA,var(--cream))">
+        <div class="doc-avatar" style="background:linear-gradient(135deg,#D85A30,#E8A427)">PM</div>
+        <div class="doc-badge">✔ Verified</div>
+        <div class="doc-name">Dr. Priya Mehta</div>
+        <div class="doc-spec">Dermatologist</div>
+      </div>
+      <div class="doc-card-body">
+        <div class="doc-meta">
+          <div class="doc-meta-item"><strong>9 yrs</strong>Experience</div>
+          <div class="doc-meta-item"><strong>★ 4.9</strong>Rating</div>
+          <div class="doc-meta-item"><strong>1.8k</strong>Patients</div>
+        </div>
+        <div class="doc-tags"><span class="doc-tag">Acne</span><span class="doc-tag">Psoriasis</span><span class="doc-tag">Cosmetic</span></div>
+        <div class="doc-footer">
+          <div class="doc-fee">From <strong>₹600</strong></div>
+          <button class="book-btn" onclick="openModal('Dr. Priya Mehta')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-card-top" style="background:linear-gradient(135deg,#F0EAF5,var(--cream))">
+        <div class="doc-avatar" style="background:linear-gradient(135deg,#7C3AED,#A855F7)">SR</div>
+        <div class="doc-badge">✔ Verified</div>
+        <div class="doc-name">Dr. Suresh Rao</div>
+        <div class="doc-spec">Orthopedic Surgeon</div>
+      </div>
+      <div class="doc-card-body">
+        <div class="doc-meta">
+          <div class="doc-meta-item"><strong>22 yrs</strong>Experience</div>
+          <div class="doc-meta-item"><strong>★ 4.7</strong>Rating</div>
+          <div class="doc-meta-item"><strong>4.2k</strong>Patients</div>
+        </div>
+        <div class="doc-tags"><span class="doc-tag">Joint Replacement</span><span class="doc-tag">Sports</span></div>
+        <div class="doc-footer">
+          <div class="doc-fee">From <strong>₹1,500</strong></div>
+          <button class="book-btn" onclick="openModal('Dr. Suresh Rao')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="hiw-bg" id="how">
+  <div class="section-tag">Simple process</div>
+  <div class="section-title">Book in 3 easy steps</div>
+  <div class="section-sub">From searching the right specialist to sitting in the consultation — we make it seamless.</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">🔍</div>
+      <div class="step-title">Find your doctor</div>
+      <div class="step-desc">Search by specialty, location, or condition. Filter by ratings, fees, availability, and consultation type.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">📅</div>
+      <div class="step-title">Pick a slot</div>
+      <div class="step-desc">See real-time availability. Choose a date and time that works for you — in-clinic, video, or home visit.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">✅</div>
+      <div class="step-title">Confirm & attend</div>
+      <div class="step-desc">Get instant confirmation via SMS and email. Reminders sent 24 hrs and 1 hr before your appointment.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">📋</div>
+      <div class="step-title">Follow up easily</div>
+      <div class="step-desc">Access prescriptions, reports, and doctor notes digitally. Re-book or consult follow-up anytime.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">Patient stories</div>
+      <div class="section-title">What people say</div>
+    </div>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <div class="test-text">"I booked an appointment with a cardiologist in under 2 minutes. The slot was available the same day and the experience was completely stress-free."</div>
+      <div class="test-author">
+        <div class="test-ava" style="background:#0D7A5F">AV</div>
+        <div><div class="test-name">Ananya V.</div><div class="test-sub">Hyderabad · Cardiac patient</div></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <div class="test-text">"As a busy professional, I never had time to wait in queues. MediBook lets me choose my slot, get reminders, and even reschedule without any hassle."</div>
+      <div class="test-author">
+        <div class="test-ava" style="background:#2563EB">RK</div>
+        <div><div class="test-name">Rahul K.</div><div class="test-sub">Bangalore · Software Engineer</div></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <div class="test-text">"The video consultation feature is a lifesaver for follow-up visits. I can consult my neurologist from home without the commute."</div>
+      <div class="test-author">
+        <div class="test-ava" style="background:#D85A30">MP</div>
+        <div><div class="test-name">Meera P.</div><div class="test-sub">Chennai · Regular patient</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Your health deserves the best care</h2>
+  <p>Join 50,000+ patients who trust MediBook for their healthcare appointments</p>
+  <div class="cta-actions">
+    <button class="btn-white" onclick="openModal(null)">Book Your First Appointment</button>
+    <button class="btn-outline-white">For Doctors — Join MediBook</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">MediBook</div>
+      <div class="footer-desc">India's trusted platform for booking doctor appointments. Find specialists, book slots, and manage your health effortlessly.</div>
+    </div>
+    <div>
+      <div class="footer-head">Specialties</div>
+      <ul class="footer-links">
+        <li><a href="#">Cardiology</a></li>
+        <li><a href="#">Neurology</a></li>
+        <li><a href="#">Dermatology</a></li>
+        <li><a href="#">Orthopedics</a></li>
+        <li><a href="#">Pediatrics</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-head">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">For Doctors</a></li>
+        <li><a href="#">Partners</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-head">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 MediBook. All rights reserved. Made with ❤️ for better health.</span>
+    <span>Hyderabad, India</span>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+</body>
+</html>
